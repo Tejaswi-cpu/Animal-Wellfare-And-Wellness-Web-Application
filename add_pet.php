@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<?php
+session_start();
+if (isset($_SESSION['adminemail'])) {
+} else {
+    echo "<script>if(alert('Please Log in')){window.location.href='adminlogin.php'} else{window.location.href='adminlogin.php'}</script>";
+}
+
+
+if(isset($_POST['add_pet'])){
+	$conn=mysqli_connect("localhost","root","","animal_welfare");
+	$sql="select * from pets";
+	$img_name='';
+	$result=mysqli_query($conn,$sql);
+	if(mysqli_num_rows($result)>0){
+		while($row=mysqli_fetch_assoc($result)){
+			$name=$row['id']+1;
+			$img_name=$name.'.png';
+		}
+	}
+	else{
+		$sql="ALTER TABLE pets AUTO_INCREMENT = 1";
+		mysqli_query($conn,$sql);
+		$img_name='1.png';
+	}
+	$image_tmp=$_FILES['pet_img']['tmp_name'];
+	move_uploaded_file($image_tmp,"../Animal Welfare And Wellness Final/Pet_Images/".$img_name);
+	$sql="insert into pets values('','".$_POST['pet_name']."','".$_POST['pet_age']."','".$_POST['pet_cat']."','".$img_name."','".$_POST['pet_story']."')";
+	mysqli_query($conn,$sql);
+	echo "<script>if(alert('Pet Added Successfully')){window.location.href='Pets.php'} else{window.location.href='Pets.php'}</script>";
+
+}
+?>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="admincss/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="admincss/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid position-relative d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Sidebar Start -->
+         <!-- Sidebar Start -->
+         <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-secondary navbar-dark">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-user-edit me-2"></i>Admin</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle" src="img/user.jpg" alt="" style="width: 40px; height: 40px;">
+                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">Prasad Agale</h6>
+                        <span>Admin</span>
+                    </div>
+                </div>
+                <div class="navbar-nav w-100">
+                    <a href="adminindex.php" class="nav-item nav-link "><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+                    <a href="add_pet.php" class="nav-item nav-link active"><i class="fa fa-th me-2"></i>Add Pets</a>
+                    <a href="doctors.php" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>Doctors</a>
+                    <a href="complains.php" class="nav-item nav-link"><i class="fa fa-table me-2"></i>Complains</a>
+                    <a href="pets.php" class="nav-item nav-link"><i class="fa fa-chart-bar me-2"></i>Pets</a>
+                    <a href="adopted.php" class="nav-item nav-link "><i class="fa fa-keyboard me-2"></i>Adopted</a>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+
+        <!-- Content Start -->
+        <div class="content">
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
+                <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                    <h2 class="text-primary mb-0"><i class="fa fa-user-edit"></i></h2>
+                </a>
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <img class="rounded-circle me-lg-2" src="img/user.jpg" alt="" style="width: 40px; height: 40px;">
+                            <span class="d-none d-lg-inline-flex">Prasad Agale</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
+                            <a href="logout.php" class="dropdown-item">Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+			<section class="my-0">
+          <div class="py-2">
+             
+               <h2 class="text-center"><b> Add Pets </b></h2>
+       </div>
+          <div class="w-30 m-auto">
+          <div class="card m-auto" >
+            <img src="images/back9.jpg" class="img-fluid aboutimg" style="height: 500px;width: auto;">
+                <div class="card-img-overlay">
+               <form  method="post" enctype="multipart/form-data">     
+                    <div class="form-group">
+                         <label>Pet Name</label>
+                         <input type="text" name="pet_name" autocomplete="off" class="form-control">
+                    </div>
+              
+                
+                    <div class="form-group">
+                         <label>Pet Age</label>
+                         <input type="number" name="pet_age" autocomplete="off" class="form-control">
+                    </div>  
+                <div class="my- py-1"><p>Upload Photo </p></div>
+                <div class="input-group">
+                    <button class="btn btn-secondary" type="button" id="inputGroupFileAddon03">Upload</button>
+                    <input type="file" class="form-control" id="inputGroupFile03" aria-describedby="inputGroupFileAddon03" aria-label="Upload" name="pet_img" accept=".png, .jpg, .jpeg">
+                </div>
+                    <div class="form-group my-2 py-4">
+                         <label>Story Of Pet</label>
+                         <textarea class="form-control" name="pet_story"></textarea>
+                    </div>
+
+					<div class="form-group my-2 py-4">
+                         <label>Pet Category</label>
+                         <select id="pet_cat" name="pet_cat" class="dropdown-menu dropdown-menu-right w-auto show shadow p-0" required></th>
+								<option value="Dog" class="dropdown-item">Dog</option>
+								<option value="Cat" class="dropdown-item">Cat</option>
+								<option value="Bird" class="dropdown-item">Birds</option>
+								<option value="Other" class="dropdown-item">Others</option>
+						</select>
+                    </div>
+                    <button type="submit" class="btn btn-success" name="add_pet">Add</button>
+               </form>
+       </div>
+          </div>
+     </section>
+
+			 <!-- Footer Start -->
+			 <div class="container-fluid pt-4 px-4">
+                <div class="bg-secondary rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">@AnimalWelfareAndWellness</a>, All Right Reserved.
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                            <!--/*** This template i;s free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                            Designed By <a>Group No : 11</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+		 <!-- Back to Top -->
+		 <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
